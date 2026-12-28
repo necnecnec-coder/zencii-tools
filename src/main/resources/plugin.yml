@@ -1,0 +1,100 @@
+name: ZenciiEssentials
+version: '1.0.0'
+main: app.zencii.essentials.ZenciiPlugin
+api-version: '1.21'
+description: Turkce, hafif essentials plugini
+website: https://zencii.vercel.app
+softdepend: [Vault, LuckPerms, TAB]
+
+commands:
+  spawn: {permission: zencii.spawn}
+  setspawn: {permission: zencii.admin.setspawn}
+  sethome: {aliases: [evayarla], permission: zencii.home}
+  home: {aliases: [ev], permission: zencii.home}
+  delhome: {aliases: [evsil], permission: zencii.home}
+  homes: {aliases: [evler], permission: zencii.home}
+  setwarp: {permission: zencii.admin.warp}
+  delwarp: {permission: zencii.admin.warp}
+  warp: {permission: zencii.warp}
+  warps: {permission: zencii.warp}
+  tpa: {permission: zencii.tpa}
+  tpahere: {permission: zencii.tpa}
+  tpaccept: {aliases: [tpkabul], permission: zencii.tpa}
+  tpdeny: {aliases: [tpred], permission: zencii.tpa}
+  tpacancel: {aliases: [tpiptal], permission: zencii.tpa}
+  tptoggle: {permission: zencii.tpa}
+  tphere: {permission: zencii.admin.tp}
+  back: {aliases: [geri], permission: zencii.back}
+  rtp: {aliases: [rastgele], permission: zencii.rtp}
+  balance: {aliases: [bal, para, money], permission: zencii.eco}
+  pay: {aliases: [gonder], permission: zencii.eco}
+  baltop: {aliases: [zenginler], permission: zencii.eco}
+  eco: {permission: zencii.admin.eco}
+  msg: {aliases: [tell, w, mesaj], permission: zencii.msg}
+  reply: {aliases: [r, cevap], permission: zencii.msg}
+  ignore: {aliases: [engelle], permission: zencii.msg}
+  socialspy: {permission: zencii.admin.spy}
+  duyuru: {aliases: [broadcast, bc], permission: zencii.admin.duyuru}
+  mute: {aliases: [sustur], permission: zencii.admin.mute}
+  unmute: {aliases: [susturkaldir], permission: zencii.admin.mute}
+  heal: {aliases: [can], permission: zencii.admin.heal}
+  feed: {aliases: [doyur], permission: zencii.admin.heal}
+  fly: {aliases: [uc], permission: zencii.admin.fly}
+  god: {aliases: [olumsuz], permission: zencii.admin.god}
+  speed: {aliases: [hiz], permission: zencii.admin.speed}
+  gm: {permission: zencii.admin.gamemode}
+  gunduz: {aliases: [day], permission: zencii.admin.world}
+  gece: {aliases: [night], permission: zencii.admin.world}
+  gunes: {aliases: [sun], permission: zencii.admin.world}
+  invsee: {aliases: [envanterbak], permission: zencii.admin.invsee}
+  enderchest: {aliases: [ec], permission: zencii.enderchest}
+  craft: {aliases: [wb], permission: zencii.craft}
+  cop: {aliases: [trash], permission: zencii.cop}
+  hat: {aliases: [sapka], permission: zencii.hat}
+  repair: {aliases: [tamir], permission: zencii.admin.repair}
+  temizle: {aliases: [ci], permission: zencii.temizle}
+  kit: {permission: zencii.kit}
+  afk: {permission: zencii.genel}
+  ping: {permission: zencii.genel}
+  online: {aliases: [liste], permission: zencii.genel}
+  seen: {aliases: [songorulme], permission: zencii.genel}
+  playtime: {aliases: [sure], permission: zencii.genel}
+  kurallar: {aliases: [rules], permission: zencii.genel}
+  site: {aliases: [web], permission: zencii.genel}
+  yardim: {aliases: [komutlar], permission: zencii.genel}
+  zencii: {permission: zencii.admin.reload}
+
+permissions:
+  zencii.spawn: {default: true}
+  zencii.home: {default: true}
+  zencii.warp: {default: true}
+  zencii.tpa: {default: true}
+  zencii.back: {default: true}
+  zencii.rtp: {default: true}
+  zencii.eco: {default: true}
+  zencii.msg: {default: true}
+  zencii.enderchest: {default: true}
+  zencii.craft: {default: true}
+  zencii.cop: {default: true}
+  zencii.hat: {default: true}
+  zencii.temizle: {default: true}
+  zencii.kit: {default: true}
+  zencii.genel: {default: true}
+  zencii.teleport.aninda: {default: op}
+  zencii.cooldown.bypass: {default: op}
+  zencii.admin.setspawn: {default: op}
+  zencii.admin.warp: {default: op}
+  zencii.admin.tp: {default: op}
+  zencii.admin.eco: {default: op}
+  zencii.admin.spy: {default: op}
+  zencii.admin.duyuru: {default: op}
+  zencii.admin.mute: {default: op}
+  zencii.admin.heal: {default: op}
+  zencii.admin.fly: {default: op}
+  zencii.admin.god: {default: op}
+  zencii.admin.speed: {default: op}
+  zencii.admin.gamemode: {default: op}
+  zencii.admin.world: {default: op}
+  zencii.admin.invsee: {default: op}
+  zencii.admin.repair: {default: op}
+  zencii.admin.reload: {default: op}

@@ -1,0 +1,72 @@
+# ZenciiEssentials - degisiklikten sonra: /zencii reload
+prefix: "<gradient:gold:yellow><bold>Zencii</bold></gradient> <dark_gray>»</dark_gray> "
+site: "zencii.vercel.app"
+
+sinir:
+  aktif: true
+  merkez-x: 0
+  merkez-z: 0
+  # Toplam genislik: 3000 = merkezden her yone 1500 blok
+  overworld: 3000
+  nether: 3000
+  end: 3000
+  # Nether'da guvenli alanin disindaki portallar calismaz
+  nether-portal-koruma: true
+
+duyurular:
+  aralik-dakika: 5
+  mesajlar:
+    - "<aqua>Sitemiz: <click:open_url:'https://zencii.vercel.app'><underlined>zencii.vercel.app</underlined></click>"
+    - "<green><yellow>/sethome</yellow> ile evini kaydet, <yellow>/home</yellow> ile don!"
+    - "<green>Arkadasina isinlanmak icin <yellow>/tpa <isim></yellow>"
+    - "<green>Yeni yerler kesfetmek icin <yellow>/rtp</yellow>"
+    - "<green>Tum komutlar icin <yellow>/yardim</yellow>"
+
+nether-uyari:
+  aralik-dakika: 10
+  # <limit> = Nether'da portal acilabilecek en uzak koordinat (otomatik hesaplanir)
+  mesaj: "<red><bold>DIKKAT!</bold></red> <yellow>Nether'da portalini <white>X ve Z: -<limit> ile +<limit></white> arasinda ac, yoksa dunya sinirinin disinda kalip <red>olebilirsin</red>!"
+
+sohbet:
+  # Baska bir sohbet plugini kullaniyorsan false yap
+  aktif: true
+  # <prefix> ve <suffix> LuckPerms'ten gelir
+  format: "<prefix><white><oyuncu></white><suffix> <dark_gray>»</dark_gray> <gray><mesaj>"
+
+giris-cikis:
+  giris: "<dark_gray>[<green>+</green>]</dark_gray> <gray><oyuncu>"
+  cikis: "<dark_gray>[<red>-</red>]</dark_gray> <gray><oyuncu>"
+  ilk-giris: "<gold>Sunucuya ilk kez katilan <yellow><oyuncu></yellow>, hos geldin!"
+
+isinlanma:
+  bekleme-saniye: 3
+  rtp-cooldown-saniye: 60
+  tpa-sure-saniye: 60
+
+ev:
+  # LuckPerms: zencii.home.limit.10 gibi izinlerle artirilir
+  varsayilan-limit: 3
+
+ekonomi:
+  aktif: true
+  baslangic: 1000.0
+  birim: "₺"
+
+afk:
+  otomatik-dakika: 5
+
+kurallar:
+  - "<yellow>1.</yellow> <gray>Hile kullanmak yasaktir."
+  - "<yellow>2.</yellow> <gray>Kufur ve hakaret yasaktir."
+  - "<yellow>3.</yellow> <gray>Baskasinin yapisina zarar verme."
+  - "<yellow>4.</yellow> <gray>Reklam yapmak yasaktir."
+
+kitler:
+  baslangic:
+    cooldown-saniye: 86400
+    esyalar:
+      - "STONE_SWORD:1"
+      - "STONE_PICKAXE:1"
+      - "STONE_AXE:1"
+      - "COOKED_BEEF:16"
+      - "OAK_LOG:16"

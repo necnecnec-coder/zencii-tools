@@ -1,0 +1,29 @@
+ZenciiEssentials - Purpur 1.21.11 (Java 21)
+
+DERLEME (birini sec)
+A) IntelliJ IDEA (ucretsiz surum)
+   1. Bu klasoru ac (File > Open). Java 21 JDK sec.
+   2. Sag taraftaki Maven panelinde: Lifecycle > package
+   3. Cikan dosya: target/ZenciiEssentials.jar
+B) GitHub (bilgisayara program kurmadan)
+   1. github.com'da yeni repo ac, klasorun ICINDEKILERI yukle.
+   2. .github/workflows/build.yml dosyasinin yuklendiginden emin ol
+      (gizli klasor oldugu icin atlanabilir; gerekirse "Create new file" ile ekle).
+   3. Actions sekmesi > derle > Run workflow > biten islemden ZenciiEssentials'i indir.
+
+KURULUM
+1. EssentialsX varsa KALDIR (komutlar cakisir).
+2. plugins klasorune koy: ZenciiEssentials.jar, Vault, LuckPerms, TAB
+3. Sunucuyu yeniden baslat (/reload kullanma).
+4. Oyunda dogma noktasinda dur ve /setspawn yaz.
+
+LUCKPERMS
+ /lp group default meta setprefix "&7[Oyuncu] "
+ /lp group vip permission set zencii.home.limit.10 true
+ /lp group mod permission set zencii.admin.mute true
+
+TAB ile para gostermek icin PlaceholderAPI + Vault expansion kur:
+ %vault_eco_balance%
+
+AYARLAR
+ plugins/ZenciiEssentials/config.yml  (degistirince /zencii reload)
