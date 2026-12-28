@@ -28,6 +28,7 @@ public final class ZenciiPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        addNewSettings();
         data = new Data(this);
         teleports = new Teleports(this);
         commands = new Commands(this);
@@ -51,6 +52,20 @@ public final class ZenciiPlugin extends JavaPlugin {
 
         applyBorders();
         startTasks();
+    }
+
+    /** Eski config.yml'e sadece yeni rtp ayarlarini ekler, mevcut ayarlara dokunmaz. */
+    private void addNewSettings() {
+        var defaults = getConfig().getDefaults();
+        if (defaults == null || getConfig().isSet("rtp")) return;
+        var rtp = defaults.getConfigurationSection("rtp");
+        if (rtp == null) return;
+        rtp.getValues(true).forEach((key, value) -> {
+            if (!(value instanceof org.bukkit.configuration.ConfigurationSection)) {
+                getConfig().set("rtp." + key, value);
+            }
+        });
+        saveConfig();
     }
 
     @Override

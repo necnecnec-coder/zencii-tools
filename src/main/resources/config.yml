@@ -43,6 +43,16 @@ isinlanma:
   rtp-cooldown-saniye: 60
   tpa-sure-saniye: 60
 
+# Rastgele isinlanma. Oyunda /menu > Yonetici > Ayarlar'dan da degistirilebilir.
+# dunya: isinlanilacak dunyanin adi (lobi ayri bir dunyaysa buraya hayatta kalma dunyani yaz)
+# min/max: merkezden uzaklik (blok). Dunya sinirinin disina cikilmaz.
+rtp:
+  deneme: 30
+  dunyalar:
+    dunya: {aktif: true, dunya: "world", min: 100, max: 1400}
+    nether: {aktif: true, dunya: "world_nether", min: 20, max: 1000}
+    end: {aktif: true, dunya: "world_the_end", min: 0, max: 200}
+
 ev:
   # LuckPerms: zencii.home.limit.10 gibi izinlerle artirilir
   varsayilan-limit: 3

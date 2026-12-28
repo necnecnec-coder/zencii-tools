@@ -52,6 +52,13 @@ public final class Listeners implements Listener {
         Player p = event.getPlayer();
         event.quitMessage(ZenciiPlugin.MM.deserialize(
                 plugin.getConfig().getString("giris-cikis.cikis", ""), player(p)));
+        // Envanterine bakan yetkililerin ekrani kapatilir (esya kopyalanmasin)
+        new java.util.ArrayList<>(p.getInventory().getViewers()).forEach(v -> {
+            if (!v.equals(p)) v.closeInventory();
+        });
+        new java.util.ArrayList<>(p.getEnderChest().getViewers()).forEach(v -> {
+            if (!v.equals(p)) v.closeInventory();
+        });
         plugin.teleports().forget(p);
         plugin.commands().forget(p.getUniqueId());
     }

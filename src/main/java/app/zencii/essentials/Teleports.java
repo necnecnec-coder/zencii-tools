@@ -4,7 +4,6 @@ import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.WorldBorder;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -68,10 +67,12 @@ public final class Teleports {
         back.remove(player.getUniqueId());
     }
 
-    public void randomTeleport(Player player) {
-        World world = player.getWorld();
-        if (world.getEnvironment() != World.Environment.NORMAL) {
-            plugin.send(player, "<red>/rtp sadece ana dunyada calisir.");
+    /** type: dunya | nether | end. Hedef dunya ve yaricap config.yml'den okunur. */
+    public void randomTeleport(Player player, String type) {
+        String path = "rtp.dunyalar." + type + ".";
+        World world = rtpWorld(type);
+        if (world == null || !plugin.getConfig().getBoolean(path + "aktif", true)) {
+            plugin.send(player, "<red>Bu dunya icin rtp kapali.");
             return;
         }
         UUID id = player.getUniqueId();
@@ -81,32 +82,52 @@ public final class Teleports {
             plugin.send(player, "<red><sn> saniye beklemelisin.", ZenciiPlugin.value("sn", left / 1000 + 1));
             return;
         }
+        // Yaricap her zaman dunya sinirinin icinde tutulur
+        double limit = world.getWorldBorder().getSize() / 2 - 10;
+        double max = Math.max(1, Math.min(plugin.getConfig().getDouble(path + "max", 1000), limit));
+        double min = Math.max(0, Math.min(plugin.getConfig().getDouble(path + "min", 0), max - 1));
         if (!searching.add(id)) return;
         plugin.send(player, "<yellow>Guvenli bir yer araniyor...");
-        search(player, world, 0);
+        search(player, world, min, max, 0);
     }
 
-    private void search(Player player, World world, int attempt) {
-        if (!player.isOnline() || attempt >= 10) {
+    private World rtpWorld(String type) {
+        String name = plugin.getConfig().getString("rtp.dunyalar." + type + ".dunya", "");
+        World world = plugin.getServer().getWorld(name);
+        if (world != null) return world;
+        World.Environment environment = switch (type) {
+            case "nether" -> World.Environment.NETHER;
+            case "end" -> World.Environment.THE_END;
+            default -> World.Environment.NORMAL;
+        };
+        return plugin.getServer().getWorlds().stream()
+                .filter(w -> w.getEnvironment() == environment).findFirst().orElse(null);
+    }
+
+    private void search(Player player, World world, double min, double max, int attempt) {
+        if (!player.isOnline() || attempt >= plugin.getConfig().getInt("rtp.deneme", 30)) {
             searching.remove(player.getUniqueId());
             if (player.isOnline()) plugin.send(player, "<red>Guvenli yer bulunamadi, tekrar dene.");
             return;
         }
-        WorldBorder border = world.getWorldBorder();
-        double range = Math.min(border.getSize() / 2 - 20, 10_000);
-        int x = (int) (border.getCenter().getX() + ThreadLocalRandom.current().nextDouble(-range, range));
-        int z = (int) (border.getCenter().getZ() + ThreadLocalRandom.current().nextDouble(-range, range));
+        // Merkeze uzakligi min ile max arasinda kalan kare halka
+        var random = ThreadLocalRandom.current();
+        double dx;
+        double dz;
+        int tries = 0;
+        do {
+            dx = random.nextDouble(-max, max);
+            dz = random.nextDouble(-max, max);
+        } while (Math.max(Math.abs(dx), Math.abs(dz)) < min && ++tries < 100);
+        Location center = world.getWorldBorder().getCenter();
+        int x = (int) Math.floor(center.getX() + dx);
+        int z = (int) Math.floor(center.getZ() + dz);
 
         // Chunk arka planda yuklenir, sunucu takilmaz
         world.getChunkAtAsync(x >> 4, z >> 4).thenAccept(chunk -> {
-            Block ground = world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
-            Material type = ground.getType();
-            boolean safe = type.isSolid() && type != Material.MAGMA_BLOCK && type != Material.CACTUS
-                    && type != Material.POWDER_SNOW && type != Material.CAMPFIRE
-                    && ground.getRelative(0, 1, 0).isPassable() && !ground.getRelative(0, 1, 0).isLiquid()
-                    && ground.getRelative(0, 2, 0).isPassable();
-            if (!safe) {
-                search(player, world, attempt + 1);
+            Block ground = findGround(world, x, z);
+            if (ground == null) {
+                search(player, world, min, max, attempt + 1);
                 return;
             }
             searching.remove(player.getUniqueId());
@@ -114,5 +135,31 @@ public final class Teleports {
             rtpUsed.put(player.getUniqueId(), System.currentTimeMillis());
             teleport(player, ground.getLocation().add(0.5, 1, 0.5));
         });
+    }
+
+    private Block findGround(World world, int x, int z) {
+        if (world.getEnvironment() != World.Environment.NETHER) {
+            Block top = world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            return isSafe(top) ? top : null;
+        }
+        // Nether'da tavanin altinda bosluk aranir
+        for (int y = 110; y >= 32; y--) {
+            Block block = world.getBlockAt(x, y, z);
+            if (isSafe(block)) return block;
+        }
+        return null;
+    }
+
+    private static boolean isSafe(Block ground) {
+        Material type = ground.getType();
+        return type.isSolid() && type != Material.MAGMA_BLOCK && type != Material.CACTUS
+                && type != Material.POWDER_SNOW && type != Material.CAMPFIRE
+                && type != Material.SOUL_CAMPFIRE && type != Material.BEDROCK
+                && isFree(ground.getRelative(0, 1, 0)) && isFree(ground.getRelative(0, 2, 0));
+    }
+
+    private static boolean isFree(Block block) {
+        return block.isPassable() && !block.isLiquid() && block.getType() != Material.FIRE
+                && block.getType() != Material.SOUL_FIRE;
     }
 }

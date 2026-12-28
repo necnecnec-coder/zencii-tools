@@ -1,5 +1,5 @@
 name: ZenciiEssentials
-version: '1.0.0'
+version: '1.1.0'
 main: app.zencii.essentials.ZenciiPlugin
 api-version: '1.21'
 description: Turkce, hafif essentials plugini
@@ -63,6 +63,8 @@ commands:
   site: {aliases: [web], permission: zencii.genel}
   yardim: {aliases: [komutlar], permission: zencii.genel}
   zencii: {permission: zencii.admin.reload}
+  ecsee: {permission: zencii.admin.invsee}
+  istatistik: {aliases: [stats], permission: zencii.admin.stats}
 
 permissions:
   zencii.spawn: {default: true}
@@ -98,3 +100,4 @@ permissions:
   zencii.admin.invsee: {default: op}
   zencii.admin.repair: {default: op}
   zencii.admin.reload: {default: op}
+  zencii.admin.stats: {default: op}

@@ -69,6 +69,7 @@ public final class Commands implements TabExecutor {
             }
             case "seen" -> { seen(sender, args); return true; }
             case "baltop" -> { baltop(sender); return true; }
+            case "istatistik" -> { stats(sender); return true; }
             case "online" -> {
                 msg(sender, "<green>Online (<n>): <white><liste>", value("n", Bukkit.getOnlinePlayers().size()),
                         value("liste", String.join(", ", Bukkit.getOnlinePlayers().stream().map(Player::getName).toList())));
@@ -156,7 +157,20 @@ public final class Commands implements TabExecutor {
                 if (loc == null) msg(p, "<red>Donulecek bir yer yok.");
                 else plugin.teleports().teleport(p, loc);
             }
-            case "rtp" -> plugin.teleports().randomTeleport(p);
+            case "rtp" -> {
+                String type = args.length == 0 ? "dunya" : switch (args[0].toLowerCase(Locale.ROOT)) {
+                    case "dunya", "overworld" -> "dunya";
+                    case "nether" -> "nether";
+                    case "end" -> "end";
+                    default -> null;
+                };
+                if (type == null) msg(p, "<red>/rtp [dunya|nether|end]");
+                else plugin.teleports().randomTeleport(p, type);
+            }
+            case "ecsee" -> {
+                Player t = online(p, args);
+                if (t != null) p.openInventory(t.getEnderChest());
+            }
             case "balance" -> {
                 if (!economy(p)) return true;
                 OfflinePlayer t = args.length > 0 ? offline(p, args) : p;
@@ -489,6 +503,27 @@ public final class Commands implements TabExecutor {
         }
     }
 
+    private void stats(CommandSender sender) {
+        Runtime runtime = Runtime.getRuntime();
+        long up = java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime() / 60_000;
+        msg(sender, "<gold><bold>Sunucu Istatistikleri");
+        msg(sender, "<yellow>TPS: <white><t> <yellow>MSPT: <white><m>",
+                value("t", String.format(Locale.US, "%.1f", Math.min(20, Bukkit.getTPS()[0]))),
+                value("m", String.format(Locale.US, "%.1f", Bukkit.getAverageTickTime())));
+        msg(sender, "<yellow>RAM: <white><k> / <t> MB",
+                value("k", (runtime.totalMemory() - runtime.freeMemory()) / 1_048_576),
+                value("t", runtime.maxMemory() / 1_048_576));
+        msg(sender, "<yellow>Acik kalma: <white><s> saat <d> dakika", value("s", up / 60), value("d", up % 60));
+        msg(sender, "<yellow>Online: <white><o>/<max>  <yellow>Kayitli: <white><k>",
+                value("o", Bukkit.getOnlinePlayers().size()), value("max", Bukkit.getMaxPlayers()),
+                value("k", plugin.data().top(Integer.MAX_VALUE).size()));
+        for (World w : Bukkit.getWorlds()) {
+            msg(sender, "<aqua><w>: <white><o> oyuncu, <c> chunk, <e> varlik", value("w", w.getName()),
+                    value("o", w.getPlayers().size()), value("c", w.getChunkCount()),
+                    value("e", w.getEntityCount()));
+        }
+    }
+
     // ---- Diger ----
     private void seen(CommandSender sender, String[] args) {
         OfflinePlayer t = offline(sender, args);
@@ -603,6 +638,7 @@ public final class Commands implements TabExecutor {
                 default -> null;
             };
         }
+        if (name.equals("rtp") && args.length == 1) options = List.of("dunya", "nether", "end");
         if (name.equals("eco") && args.length == 1) options = List.of("give", "take", "set");
         if (options == null) return null; // Bukkit oyuncu isimlerini onerir
         String typed = args[args.length - 1].toLowerCase(Locale.ROOT);
